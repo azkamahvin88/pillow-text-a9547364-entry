@@ -18,10 +18,17 @@ def output_path():
 
 
 def validate(entry):
+    """Check the pillow text keeps the earbud reveal and true-crime payoff."""
     assert entry.strip() == entry and entry, "entry must be non-empty, unpadded"
+    assert len(entry) == 78, "final pillow text is exactly 78 characters"
     assert "\n" not in entry, "entry must be a single line"
     assert entry.endswith("."), "entry must end with a period"
     assert 1 <= len(entry) <= LIMIT, f"entry length {len(entry)} outside 1-{LIMIT}"
+    lowered = entry.lower()
+    for beat in ("missing earbud", "inside me", "still playing", "true crime"):
+        assert beat in lowered, f"pillow text missing beat: {beat}"
+    assert entry.startswith("Your missing earbud"), "must open on the missing earbud"
+    assert entry.endswith("true crime."), "must land on the true-crime punchline"
     return entry
 
 
